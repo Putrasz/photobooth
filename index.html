@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photobooth Cute</title>
+  <link rel="stylesheet" href="STYLE/style.css" />
+
+
+<body>
+  <main class="page">
+    <h1>Photobooth Cute</h1>
+    <p class="subtitle">Ambil 4 foto berurut, tambahkan frame dan unduh hasilnya!</p>
+
+    <div class="camera-frame">
+      <video id="video" autoplay playsinline></video>
+    </div>
+
+    <div id="countdown">Siap untuk foto?</div>
+
+    <div class="controls">
+      <button id="startBtn" onclick="startSession()">Mulai Sesi Foto</button>
+      <button id="resetBtn" onclick="resetSession()" disabled>Ulangi</button>
+      <label>
+        Layout:
+        <select id="layout">
+          <option value="strip">Strip (vertikal)</option>
+          <option value="grid">Grid 2x2</option>
+        </select>
+      </label>
+      <label>
+        Warna Latar:
+        <select id="bg">
+          <option value="#fff0f8">Pink Soft</option>
+          <option value="#fff7e6">Creamy</option>
+          <option value="#f7ebff">Lavender</option>
+        </select>
+      </label>
+      <label>
+        Filter Kamera:
+        <select id="filter" onchange="applyFilter()">
+          <option value="none">None</option>
+          <option value="brightness(1.15) saturate(1.25)">Glow</option>
+          <option value="sepia(0.25) saturate(1.35)">Vintage</option>
+          <option value="grayscale(0.45) contrast(1.2)">Soft Mono</option>
+          <option value="hue-rotate(270deg) saturate(1.2)">Dream</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="frames">
+      <canvas id="c1" width="280" height="210"></canvas>
+      <canvas id="c2" width="280" height="210"></canvas>
+      <canvas id="c3" width="280" height="210"></canvas>
+      <canvas id="c4" width="280" height="210"></canvas>
+    </div>
+
+    <div style="margin-top: 12px;">
+      <button id="downloadBtn" onclick="downloadPhoto()" disabled>Unduh Hasil</button>
+    </div>
+
+    <div id="finalFrame">
+      <canvas id="finalCanvas" width="360" height="640" style="width:100%; border-radius:12px;"></canvas>
+    </div>
+
+    <footer> Tips: berdiri dekat dengan kamera, senyum lebar, gunakan aksesoris lucu!</footer>
+  </main>
+
+  <script src="SCRIPT/script.js"></script>
+</body>
+
+</html>
